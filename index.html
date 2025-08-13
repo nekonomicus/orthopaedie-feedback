@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orthopädie Feedback</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #1a1a1a;
+        }
+
+        .container {
+            background: white;
+            border-radius: 2px;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+            max-width: 800px;
+            width: 100%;
+            padding: 60px;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 300;
+            letter-spacing: -0.5px;
+            margin-bottom: 12px;
+            color: #000;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 48px;
+            font-weight: 400;
+        }
+
+        .form-group {
+            margin-bottom: 36px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 12px;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: #333;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 16px;
+            border: 1px solid #e0e0e0;
+            border-radius: 2px;
+            font-size: 15px;
+            font-family: inherit;
+            resize: vertical;
+            transition: all 0.3s ease;
+            background: #fafafa;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #000;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
+        }
+
+        textarea::placeholder {
+            color: #999;
+        }
+
+        button {
+            background: #000;
+            color: white;
+            border: none;
+            padding: 16px 48px;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            border-radius: 2px;
+            margin-top: 24px;
+        }
+
+        button:hover:not(:disabled) {
+            background: #333;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .status {
+            margin-top: 24px;
+            padding: 16px;
+            border-radius: 2px;
+            font-size: 14px;
+            display: none;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .status.success {
+            background: #f0f9ff;
+            color: #0c4a6e;
+            border-left: 3px solid #0ea5e9;
+        }
+
+        .status.error {
+            background: #fef2f2;
+            color: #7f1d1d;
+            border-left: 3px solid #ef4444;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            border: 2px solid #ffffff;
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 0.8s linear infinite;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .footer {
+            margin-top: 48px;
+            padding-top: 24px;
+            border-top: 1px solid #f0f0f0;
+            text-align: center;
+            font-size: 12px;
+            color: #999;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 40px 24px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Feedback Orthopädie</h1>
+        <p class="subtitle">Ihre Rückmeldung hilft uns, die Arbeitsumgebung kontinuierlich zu verbessern.</p>
+        
+        <form id="feedbackForm">
+            <div class="form-group">
+                <label for="visite">1. Visite</label>
+                <textarea 
+                    id="visite" 
+                    name="visite" 
+                    placeholder="Ihre Erfahrungen und Verbesserungsvorschläge zur Visite..."
+                ></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="dienstplan">2. Dienstplan</label>
+                <textarea 
+                    id="dienstplan" 
+                    name="dienstplan" 
+                    placeholder="Feedback zum Dienstplan und zur Arbeitszeitgestaltung..."
+                ></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="zusammenarbeit">3. Zusammenarbeit AAs</label>
+                <textarea 
+                    id="zusammenarbeit" 
+                    name="zusammenarbeit" 
+                    placeholder="Wie erleben Sie die Zusammenarbeit mit anderen Assistenzärzten..."
+                ></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="andere">4. Andere Traktanden</label>
+                <textarea 
+                    id="andere" 
+                    name="andere" 
+                    placeholder="Weitere Anmerkungen oder Themen..."
+                ></textarea>
+            </div>
+
+            <button type="submit" id="submitBtn">
+                <span id="btnText">Feedback Senden</span>
+            </button>
+
+            <div id="status" class="status"></div>
+        </form>
+
+        <div class="footer">
+            Orthopädie Feedback System • Alle Eingaben werden anonym gespeichert
+        </div>
+    </div>
+
+    <script>
+        // WICHTIG: Ersetzen Sie diese URL mit Ihrer Google Apps Script Web App URL
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzsJZcOF6WTKmXSWy_KtWPA-BNINDZWoObR17BgpdbffmD18vhsali61XCt3U9qPfxxAA/exec';
+
+        document.getElementById('feedbackForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const btnText = document.getElementById('btnText');
+            const status = document.getElementById('status');
+            
+            // Get form data
+            const formData = {
+                visite: document.getElementById('visite').value.trim(),
+                dienstplan: document.getElementById('dienstplan').value.trim(),
+                zusammenarbeit: document.getElementById('zusammenarbeit').value.trim(),
+                andere: document.getElementById('andere').value.trim(),
+                timestamp: new Date().toLocaleString('de-CH')
+            };
+            
+            // Check if at least one field has content
+            if (!formData.visite && !formData.dienstplan && !formData.zusammenarbeit && !formData.andere) {
+                showStatus('Bitte füllen Sie mindestens ein Feld aus.', 'error');
+                return;
+            }
+            
+            // Disable button and show loading
+            submitBtn.disabled = true;
+            btnText.innerHTML = '<span class="loading"></span>Wird gesendet...';
+            
+            try {
+                const response = await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                });
+                
+                // Since we're using no-cors, we won't get a readable response
+                // but the data will be sent to Google Sheets
+                showStatus('Vielen Dank! Ihr Feedback wurde erfolgreich übermittelt.', 'success');
+                
+                // Clear form
+                document.getElementById('feedbackForm').reset();
+                
+            } catch (error) {
+                showStatus('Ein Fehler ist aufgetreten. Bitte versuchen Sie es später erneut.', 'error');
+                console.error('Error:', error);
+            } finally {
+                // Re-enable button
+                submitBtn.disabled = false;
+                btnText.textContent = 'Feedback Senden';
+            }
+        });
+        
+        function showStatus(message, type) {
+            const status = document.getElementById('status');
+            status.textContent = message;
+            status.className = `status ${type}`;
+            status.style.display = 'block';
+            
+            // Hide after 5 seconds
+            setTimeout(() => {
+                status.style.display = 'none';
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
